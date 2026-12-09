@@ -72,6 +72,7 @@ function university_theme_activate() {
 	// On this request, init may not have run our registrations yet.
 	university_theme_register_program_cpt();
 	university_theme_register_program_type_taxonomy();
+	university_theme_add_rewrite_rules();
 
 	$default_terms = array(
 		'undergraduate' => __( 'Undergraduate', 'university-theme' ),
@@ -84,7 +85,6 @@ function university_theme_activate() {
 		}
 	}
 
-	// Rebuild permalink rules so /programmes URLs work. Only here, never on init.
 	flush_rewrite_rules();
 }
 add_action( 'after_switch_theme', 'university_theme_activate' );
