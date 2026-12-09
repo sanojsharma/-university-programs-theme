@@ -1,0 +1,20 @@
+# Files left out of a production zip of the theme.
+.git
+.github
+.distignore
+.editorconfig
+.eslintrc
+.gitignore
+.stylelintrc.json
+node_modules
+vendor
+src
+composer.json
+composer.lock
+package.json
+package-lock.json
+phpcs.xml.dist
+webpack.config.js
+README.md
+TASK-UNDERSTANDING.md
+.DS_Store
