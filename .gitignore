@@ -17,3 +17,4 @@ Thumbs.db
 .env.*
 
 # Note: build/ IS committed on purpose (see README).
+build/**/*.map

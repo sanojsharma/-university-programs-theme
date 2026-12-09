@@ -74,3 +74,26 @@ function university_theme_enqueue_frontend_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'university_theme_enqueue_frontend_assets' );
+
+/**
+ * Load the programmes filter (Interactivity API script module) on listing pages.
+ */
+function university_theme_enqueue_programmes_filter() {
+	if ( ! is_post_type_archive( 'program' ) && ! is_tax( 'program-type' ) ) {
+		return;
+	}
+
+	$asset = university_theme_get_asset( 'interactivity/view' );
+
+	if ( null === $asset ) {
+		return;
+	}
+
+	wp_enqueue_script_module(
+		'university-theme-programmes-filter',
+		get_template_directory_uri() . '/build/interactivity/view.js',
+		$asset['dependencies'],
+		$asset['version']
+	);
+}
+add_action( 'wp_enqueue_scripts', 'university_theme_enqueue_programmes_filter' );

@@ -334,3 +334,100 @@
 .related-programmes__title {
 	margin: 0 0 24px;
 }
+// Programmes filter bar and loading / empty states.
+
+.programme-filter {
+	margin-bottom: 32px;
+
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__link {
+		display: inline-block;
+		padding: 8px 18px;
+		font-weight: 600;
+		color: var(--ut-color-text);
+		text-decoration: none;
+		background: var(--ut-color-surface);
+		border: 1px solid var(--ut-color-border);
+		border-radius: 999px;
+		transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+		&:hover {
+			border-color: var(--ut-color-primary);
+		}
+
+		&:focus-visible {
+			outline: none;
+			box-shadow: var(--ut-focus);
+		}
+
+		&.is-active,
+		&[aria-current="page"] {
+			color: #fff;
+			background: var(--ut-color-primary);
+			border-color: var(--ut-color-primary);
+		}
+	}
+}
+
+.programmes__results {
+	transition: opacity 0.2s ease;
+
+	&.is-loading {
+		opacity: 0.4;
+		pointer-events: none;
+	}
+}
+
+.programmes__loader {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin: 0 0 16px;
+	color: var(--ut-color-muted);
+
+	&::before {
+		width: 16px;
+		height: 16px;
+		content: "";
+		border: 2px solid var(--ut-color-border);
+		border-top-color: var(--ut-color-primary);
+		border-radius: 50%;
+		animation: ut-spin 0.7s linear infinite;
+	}
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.programmes__empty {
+	padding: 40px;
+	color: var(--ut-color-muted);
+	text-align: center;
+	background: var(--ut-color-bg-soft);
+	border-radius: var(--ut-radius);
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+@keyframes ut-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.programmes__loader::before {
+		animation: none;
+	}
+}
