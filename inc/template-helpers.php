@@ -157,3 +157,49 @@ function program_card( $post_id, $args = array() ) {
 
 	get_template_part( 'template-parts/program-card', null, $args );
 }
+
+/**
+ * Other programs of the same type.
+ *
+ * @param int $post_id Current program ID.
+ * @param int $limit   How many to return.
+ * @return int[] Program IDs.
+ */
+function university_theme_get_related_programs( $post_id, $limit = 3 ) {
+	$type = university_theme_get_program_type( $post_id );
+
+	if ( ! $type ) {
+		return array();
+	}
+
+	return get_posts(
+		array(
+			'post_type'      => 'program',
+			'posts_per_page' => $limit,
+			'post__not_in'   => array( $post_id ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Small, fixed query.
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Same type only.
+				array(
+					'taxonomy' => 'program-type',
+					'field'    => 'term_id',
+					'terms'    => $type->term_id,
+				),
+			),
+		)
+	);
+}
+
+/**
+ * Apply URL for a program: its own meta, or the enquiry area as a fallback.
+ *
+ * @param int $post_id Program ID.
+ * @return string
+ */
+function university_theme_get_apply_url( $post_id ) {
+	$url = get_post_meta( $post_id, 'apply_url', true );
+
+	return $url ? $url : get_permalink( $post_id ) . '#enquire';
+}
