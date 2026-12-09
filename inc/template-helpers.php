@@ -131,3 +131,29 @@ function university_theme_get_breadcrumbs() {
 
 	return $items;
 }
+
+
+/**
+ * Print a program card. Usable on any page, no shortcode needed.
+ *
+ * @param int   $post_id Program ID.
+ * @param array $args {
+ *     Optional.
+ *
+ *     @type string $section Tracking section name. Default 'programme-listing'.
+ *     @type string $heading Heading tag for the title: h2, h3 or h4. Default 'h3'.
+ * }
+ */
+function program_card( $post_id, $args = array() ) {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'section' => 'programme-listing',
+			'heading' => 'h3',
+		)
+	);
+
+	$args['post_id'] = absint( $post_id );
+
+	get_template_part( 'template-parts/program-card', null, $args );
+}
