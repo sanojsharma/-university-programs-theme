@@ -1,9 +1,8 @@
 <?php
-
 /**
  * Program details metabox.
  *
- * src/admin/, admin asset enqueue, and the save handler
+ * Src/admin/, admin asset enqueue, and the save handler
  * (nonce, capability check, validation, sanitization).
  *
  * @package University_Theme

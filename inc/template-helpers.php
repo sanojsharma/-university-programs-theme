@@ -1,11 +1,133 @@
 <?php
 /**
  * Template helpers.
- *
- * Phases 4-5 (Tasks 4-6): program_card(), breadcrumbs, contextual
  * page titles and other helpers used by the templates.
  *
  * @package University_Theme
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/**
+ * Program types in display order (Undergraduate first).
+ *
+ * @param bool $hide_empty Skip types without programs.
+ * @return WP_Term[]
+ */
+function university_theme_get_program_types( $hide_empty = true ) {
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'program-type',
+			'hide_empty' => $hide_empty,
+			'orderby'    => 'term_id', // Default terms are created Undergraduate first.
+			'order'      => 'ASC',
+		)
+	);
+
+	return is_wp_error( $terms ) ? array() : $terms;
+}
+
+/**
+ * The program type of a program (first one if several).
+ *
+ * @param int $post_id Program ID.
+ * @return WP_Term|null
+ */
+function university_theme_get_program_type( $post_id ) {
+	$terms = get_the_terms( $post_id, 'program-type' );
+
+	return ( $terms && ! is_wp_error( $terms ) ) ? $terms[0] : null;
+}
+
+/**
+ * Programs of one type, sorted by title.
+ *
+ * @param WP_Term $term Program type.
+ * @return WP_Query
+ */
+function university_theme_get_programs_by_type( $term ) {
+	return new WP_Query(
+		array(
+			'post_type'      => 'program',
+			'posts_per_page' => 100,
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+			'no_found_rows'  => true,
+			'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Needed to group by type.
+				array(
+					'taxonomy' => 'program-type',
+					'field'    => 'term_id',
+					'terms'    => $term->term_id,
+				),
+			),
+		)
+	);
+}
+
+/**
+ * Contextual page titles for programme pages.
+ *
+ * @param array $parts Title parts.
+ * @return array
+ */
+function university_theme_programme_titles( $parts ) {
+	if ( is_post_type_archive( 'program' ) ) {
+		$parts['title'] = __( 'Programmes', 'university-theme' );
+	} elseif ( is_tax( 'program-type' ) ) {
+		/* translators: %s: program type, e.g. Undergraduate. */
+		$parts['title'] = sprintf( __( '%s Programmes', 'university-theme' ), single_term_title( '', false ) );
+	} elseif ( is_singular( 'program' ) ) {
+		$type = university_theme_get_program_type( get_queried_object_id() );
+		if ( $type ) {
+			$parts['title'] = get_the_title() . ' – ' . $type->name;
+		}
+	}
+
+	return $parts;
+}
+add_filter( 'document_title_parts', 'university_theme_programme_titles' );
+
+/**
+ * Breadcrumb trail for the current page.
+ *
+ * @return array[] Items with 'label' and 'url' (empty url = current page).
+ */
+function university_theme_get_breadcrumbs() {
+	$items = array(
+		array(
+			'label' => __( 'Home', 'university-theme' ),
+			'url'   => home_url( '/' ),
+		),
+	);
+
+	$archive = array(
+		'label' => __( 'Programmes', 'university-theme' ),
+		'url'   => get_post_type_archive_link( 'program' ),
+	);
+
+	if ( is_post_type_archive( 'program' ) ) {
+		$archive['url'] = '';
+		$items[]        = $archive;
+	} elseif ( is_tax( 'program-type' ) ) {
+		$items[] = $archive;
+		$items[] = array(
+			'label' => single_term_title( '', false ),
+			'url'   => '',
+		);
+	} elseif ( is_singular( 'program' ) ) {
+		$items[] = $archive;
+		$type    = university_theme_get_program_type( get_queried_object_id() );
+		if ( $type ) {
+			$items[] = array(
+				'label' => $type->name,
+				'url'   => get_term_link( $type ),
+			);
+		}
+		$items[] = array(
+			'label' => get_the_title(),
+			'url'   => '',
+		);
+	}
+
+	return $items;
+}

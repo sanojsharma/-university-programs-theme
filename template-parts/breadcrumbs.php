@@ -1,0 +1,26 @@
+<?php
+/**
+ * Breadcrumbs.
+ *
+ * @package University_Theme
+ */
+
+$university_theme_crumbs = university_theme_get_breadcrumbs();
+
+if ( count( $university_theme_crumbs ) < 2 ) {
+	return;
+}
+?>
+<nav class="breadcrumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'university-theme' ); ?>">
+	<ol class="breadcrumbs__list">
+		<?php foreach ( $university_theme_crumbs as $university_theme_crumb ) : ?>
+			<li class="breadcrumbs__item">
+				<?php if ( $university_theme_crumb['url'] ) : ?>
+					<a href="<?php echo esc_url( $university_theme_crumb['url'] ); ?>"><?php echo esc_html( $university_theme_crumb['label'] ); ?></a>
+				<?php else : ?>
+					<span aria-current="page"><?php echo esc_html( $university_theme_crumb['label'] ); ?></span>
+				<?php endif; ?>
+			</li>
+		<?php endforeach; ?>
+	</ol>
+</nav>
