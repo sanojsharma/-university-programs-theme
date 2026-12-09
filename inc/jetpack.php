@@ -32,7 +32,7 @@ function university_theme_jetpack_setup() {
 	add_theme_support(
 		'jetpack-content-options',
 		array(
-			'post-details' => array(
+			'post-details'    => array(
 				'stylesheet' => 'university-theme-style',
 				'date'       => '.posted-on',
 				'categories' => '.cat-links',

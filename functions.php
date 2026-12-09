@@ -185,6 +185,7 @@ $university_theme_includes = array(
 	'inc/assets.php',
 	'inc/post-types.php',
 	'inc/meta.php',
+	'inc/seeder.php',
 	'inc/admin/metabox.php',
 	'inc/rewrites.php',
 	'inc/template-helpers.php',
