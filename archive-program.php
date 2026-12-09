@@ -24,7 +24,7 @@ get_header();
 					<?php
 					while ( $university_theme_programs->have_posts() ) :
 						$university_theme_programs->the_post();
-						get_template_part( 'template-parts/program-card', null, array( 'post_id' => get_the_ID() ) );
+						program_card( get_the_ID() );
 					endwhile;
 					wp_reset_postdata();
 					?>

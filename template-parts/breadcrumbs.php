@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Breadcrumbs.
  *
@@ -16,7 +17,13 @@ if ( count( $university_theme_crumbs ) < 2 ) {
 		<?php foreach ( $university_theme_crumbs as $university_theme_crumb ) : ?>
 			<li class="breadcrumbs__item">
 				<?php if ( $university_theme_crumb['url'] ) : ?>
-					<a href="<?php echo esc_url( $university_theme_crumb['url'] ); ?>"><?php echo esc_html( $university_theme_crumb['label'] ); ?></a>
+					<a
+						href="<?php echo esc_url( $university_theme_crumb['url'] ); ?>"
+						data-track="
+						<?php
+						echo program_track_attr( 'link', $university_theme_crumb['label'], 'breadcrumb', 'componentBreadcrumb' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in program_track_attr(). 
+						?>
+									"><?php echo esc_html( $university_theme_crumb['label'] ); ?></a>
 				<?php else : ?>
 					<span aria-current="page"><?php echo esc_html( $university_theme_crumb['label'] ); ?></span>
 				<?php endif; ?>

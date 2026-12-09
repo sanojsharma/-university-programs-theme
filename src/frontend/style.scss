@@ -1,1 +1,336 @@
-// Frontend component styles: program card grid, detail page, modal (Phases 5-6).
+// Frontend component styles. Phase 6 replaces the token values with the Figma ones.
+
+:root {
+	--ut-color-primary: #1d4ed8;
+	--ut-color-primary-dark: #1e3a8a;
+	--ut-color-text: #0f172a;
+	--ut-color-muted: #64748b;
+	--ut-color-border: #e2e8f0;
+	--ut-color-surface: #fff;
+	--ut-color-bg-soft: #f8fafc;
+	--ut-radius: 12px;
+	--ut-gap: 24px;
+	--ut-container: 1200px;
+	--ut-focus: 0 0 0 3px rgba(29, 78, 216, 0.45);
+}
+
+// Layout container for programme pages.
+.programmes,
+.program-detail {
+	max-width: var(--ut-container);
+	margin: 0 auto;
+	padding: 32px 20px 64px;
+}
+
+// Card grid: 3 / 2 / 1 columns.
+.program-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--ut-gap);
+
+	@media (max-width: 1023px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@media (max-width: 639px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+// Program card. The title link is stretched over the whole card.
+.program-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: var(--ut-color-surface);
+	border: 1px solid var(--ut-color-border);
+	border-radius: var(--ut-radius);
+	transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+	&:hover {
+		box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+		transform: translateY(-2px);
+	}
+
+	// Keyboard focus on the link highlights the whole card.
+	&:focus-within {
+		box-shadow: var(--ut-focus);
+	}
+
+	&__media {
+		aspect-ratio: 3 / 2;
+		background: var(--ut-color-bg-soft);
+	}
+
+	&__image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	&__body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 12px;
+		padding: 20px;
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 1.125rem;
+		line-height: 1.35;
+	}
+
+	&__link {
+		color: var(--ut-color-text);
+		text-decoration: none;
+
+		&::after {
+			position: absolute;
+			inset: 0;
+			content: "";
+		}
+
+		&:focus {
+			outline: none;
+		}
+
+		&:hover {
+			color: var(--ut-color-primary);
+		}
+	}
+
+	&__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 20px;
+		margin: auto 0 0;
+		font-size: 0.875rem;
+	}
+
+	&__fact {
+		dt {
+			color: var(--ut-color-muted);
+		}
+
+		dd {
+			margin: 0;
+			font-weight: 600;
+		}
+	}
+}
+
+// Breadcrumbs: Home › Programmes › ...
+.breadcrumbs {
+	margin-bottom: 24px;
+	font-size: 0.875rem;
+
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__item:not(:last-child)::after {
+		margin-left: 6px;
+		color: var(--ut-color-muted);
+		content: "›";
+	}
+
+	a {
+		color: var(--ut-color-primary);
+	}
+
+	[aria-current="page"] {
+		color: var(--ut-color-muted);
+	}
+}
+
+// Archive and type pages.
+.programmes__title {
+	margin: 0 0 32px;
+}
+
+.programmes__group {
+	margin-bottom: 48px;
+}
+
+.programmes__group-title {
+	margin: 0 0 20px;
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		&:hover {
+			color: var(--ut-color-primary);
+		}
+	}
+}
+
+// Shared buttons.
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 22px;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	border: 2px solid var(--ut-color-primary);
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease;
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--ut-focus);
+	}
+
+	&--primary {
+		color: #fff;
+		background: var(--ut-color-primary);
+
+		&:hover {
+			background: var(--ut-color-primary-dark);
+			border-color: var(--ut-color-primary-dark);
+		}
+	}
+
+	&--secondary {
+		color: var(--ut-color-primary);
+		background: transparent;
+
+		&:hover {
+			color: #fff;
+			background: var(--ut-color-primary);
+		}
+	}
+}
+
+// Program detail page.
+.program-detail {
+	&__hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 40px;
+		align-items: center;
+		margin-bottom: 48px;
+
+		@media (max-width: 899px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	&__image {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--ut-radius);
+	}
+
+	&__type {
+		display: inline-block;
+		margin-bottom: 8px;
+		font-size: 0.875rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--ut-color-primary);
+	}
+
+	&__title {
+		margin: 0 0 20px;
+	}
+
+	&__facts {
+		display: flex;
+		gap: 32px;
+		margin: 0 0 28px;
+
+		dt {
+			font-size: 0.875rem;
+			color: var(--ut-color-muted);
+		}
+
+		dd {
+			margin: 0;
+			font-size: 1.125rem;
+			font-weight: 600;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		scroll-margin-top: 100px;
+	}
+
+	&__content {
+		max-width: 760px;
+		margin-bottom: 48px;
+	}
+
+	&__sections {
+		display: grid;
+		gap: 40px;
+		margin-bottom: 48px;
+	}
+
+	&__back {
+		margin-bottom: 64px;
+
+		a {
+			font-weight: 600;
+			color: var(--ut-color-primary);
+		}
+	}
+}
+
+// Content sections from the repeater: image beside text, alternating sides.
+.program-section {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 32px;
+	align-items: center;
+
+	&:nth-child(even) .program-section__media {
+		order: 2;
+	}
+
+	&:not(:has(.program-section__media)) {
+		grid-template-columns: 1fr;
+		max-width: 760px;
+	}
+
+	@media (max-width: 767px) {
+		grid-template-columns: 1fr;
+
+		&:nth-child(even) .program-section__media {
+			order: 0;
+		}
+	}
+
+	&__image {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--ut-radius);
+	}
+
+	&__title {
+		margin: 0 0 12px;
+	}
+}
+
+.related-programmes__title {
+	margin: 0 0 24px;
+}

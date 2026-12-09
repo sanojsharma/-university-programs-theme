@@ -22,7 +22,7 @@ get_header();
 			<?php
 			while ( have_posts() ) :
 				the_post();
-				get_template_part( 'template-parts/program-card', null, array( 'post_id' => get_the_ID() ) );
+				program_card( get_the_ID(), array( 'heading', 'h2' ) );
 			endwhile;
 			?>
 		</div>
