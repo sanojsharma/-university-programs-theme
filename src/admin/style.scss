@@ -1,1 +1,369 @@
-// Custom admin styles for the Program details metabox (Phase 3).
+// Program details metabox. Everything is scoped under .pd.
+$pd-primary: #2563eb;
+$pd-primary-dark: #1d4ed8;
+$pd-danger: #dc2626;
+$pd-warning: #b45309;
+$pd-border: #e2e8f0;
+$pd-muted: #64748b;
+$pd-bg: #f8fafc;
+$pd-radius: 8px;
+$pd-gap: 16px;
+
+@mixin pd-focus {
+	outline: 2px solid $pd-primary;
+	outline-offset: 2px;
+}
+
+.pd {
+	display: grid;
+	gap: $pd-gap;
+	margin: 4px 0;
+	font-size: 14px;
+	color: #0f172a;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+}
+
+.pd-card {
+	padding: 20px;
+	background: #fff;
+	border: 1px solid $pd-border;
+	border-radius: $pd-radius;
+}
+
+// Top fields: 2 columns, Apply URL full width.
+.pd-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: $pd-gap;
+
+	@media (max-width: 782px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.pd-field {
+	display: grid;
+	gap: 6px;
+	margin-bottom: $pd-gap;
+
+	.pd-fields & {
+		margin-bottom: 0;
+	}
+
+	&--wide {
+		grid-column: 1 / -1;
+	}
+
+	label,
+	.pd-label {
+		font-weight: 600;
+	}
+
+	input[type="text"],
+	input[type="url"],
+	textarea {
+		width: 100%;
+		padding: 10px 12px;
+		font-size: 14px;
+		line-height: 1.4;
+		background: #fff;
+		border: 1px solid #cbd5e1;
+		border-radius: 6px;
+		box-shadow: none;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+		&:hover {
+			border-color: #94a3b8;
+		}
+
+		&:focus {
+			border-color: $pd-primary;
+			box-shadow: 0 0 0 3px rgba($pd-primary, 0.15);
+			outline: none;
+		}
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	&.has-error {
+		input {
+			border-color: $pd-danger;
+		}
+
+		.pd-help {
+			color: $pd-danger;
+		}
+	}
+
+	&.has-warning .pd-help {
+		color: $pd-warning;
+	}
+}
+
+.pd-help {
+	margin: 0;
+	font-size: 12px;
+	color: $pd-muted;
+}
+
+// Sections header + toolbar.
+.pd-sections-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 12px;
+
+	h3 {
+		margin: 0;
+		font-size: 15px;
+	}
+}
+
+.pd-toolbar {
+	display: flex;
+	gap: 12px;
+}
+
+.pd-empty {
+	margin: 0 0 $pd-gap;
+	padding: 24px;
+	text-align: center;
+	color: $pd-muted;
+	background: $pd-bg;
+	border: 1px dashed #cbd5e1;
+	border-radius: $pd-radius;
+}
+
+// Repeater rows.
+.pd-sections {
+	display: grid;
+	gap: 10px;
+	margin: 0 0 $pd-gap;
+	padding: 0;
+	list-style: none;
+}
+
+.pd-section {
+	margin: 0;
+	background: #fff;
+	border: 1px solid $pd-border;
+	border-radius: $pd-radius;
+	transition: box-shadow 0.15s ease, opacity 0.15s ease;
+
+	&:hover {
+		box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+	}
+
+	&.is-open {
+		border-color: #bfdbfe;
+	}
+
+	&.is-dragging {
+		opacity: 0.5;
+	}
+
+	&__header {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 8px 12px;
+	}
+
+	&__handle {
+		cursor: grab;
+		color: #94a3b8;
+		letter-spacing: -2px;
+		user-select: none;
+	}
+
+	&__toggle {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		gap: 10px;
+		padding: 6px;
+		text-align: left;
+		background: none;
+		border: 0;
+		border-radius: 6px;
+		cursor: pointer;
+
+		&:focus-visible {
+			@include pd-focus;
+		}
+	}
+
+	&__number {
+		display: inline-grid;
+		place-items: center;
+		width: 24px;
+		height: 24px;
+		font-size: 12px;
+		font-weight: 600;
+		color: $pd-primary;
+		background: #eff6ff;
+		border-radius: 50%;
+	}
+
+	&__title {
+		flex: 1;
+		font-weight: 600;
+	}
+
+	&__chevron {
+		width: 8px;
+		height: 8px;
+		border-right: 2px solid $pd-muted;
+		border-bottom: 2px solid $pd-muted;
+		transform: rotate(45deg);
+		transition: transform 0.15s ease;
+
+		.is-open & {
+			transform: rotate(-135deg);
+		}
+	}
+
+	&__actions {
+		display: flex;
+		gap: 4px;
+	}
+
+	&__body {
+		padding: 16px;
+		background: $pd-bg;
+		border-top: 1px solid $pd-border;
+		border-radius: 0 0 $pd-radius $pd-radius;
+	}
+}
+
+// Buttons.
+.pd-icon-button {
+	width: 32px;
+	height: 32px;
+	font-size: 16px;
+	line-height: 1;
+	color: #334155;
+	background: #fff;
+	border: 1px solid $pd-border;
+	border-radius: 6px;
+	cursor: pointer;
+
+	&:hover:not(:disabled) {
+		background: #f1f5f9;
+	}
+
+	&:focus-visible {
+		@include pd-focus;
+	}
+
+	&:disabled {
+		opacity: 0.35;
+		cursor: not-allowed;
+	}
+
+	&--danger:hover:not(:disabled) {
+		color: $pd-danger;
+		background: #fef2f2;
+		border-color: #fecaca;
+	}
+}
+
+.pd-button {
+	padding: 8px 14px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #0f172a;
+	background: #fff;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	cursor: pointer;
+
+	&:hover {
+		background: #f1f5f9;
+	}
+
+	&:focus-visible {
+		@include pd-focus;
+	}
+
+	&--primary {
+		color: #fff;
+		background: $pd-primary;
+		border-color: $pd-primary;
+
+		&:hover {
+			background: $pd-primary-dark;
+		}
+	}
+}
+
+.pd-link {
+	padding: 0;
+	font-size: 13px;
+	color: $pd-primary;
+	background: none;
+	border: 0;
+	cursor: pointer;
+
+	&:hover {
+		text-decoration: underline;
+	}
+
+	&:focus-visible {
+		@include pd-focus;
+	}
+
+	&--danger {
+		color: $pd-danger;
+	}
+}
+
+// Image picker.
+.pd-image {
+	margin-bottom: 0;
+
+	&__empty {
+		padding: 20px;
+		color: $pd-muted;
+		background: #fff;
+		border: 1px dashed #cbd5e1;
+		border-radius: $pd-radius;
+		cursor: pointer;
+
+		&:hover {
+			color: $pd-primary;
+			border-color: $pd-primary;
+		}
+
+		&:focus-visible {
+			@include pd-focus;
+		}
+	}
+
+	&__preview {
+		display: flex;
+		align-items: center;
+		gap: $pd-gap;
+
+		img {
+			width: 96px;
+			height: 96px;
+			object-fit: cover;
+			border: 1px solid $pd-border;
+			border-radius: 6px;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+}
