@@ -34,3 +34,33 @@ function university_theme_query_vars($vars)
 }
 
 add_filter('query_vars', 'university_theme_query_vars');
+
+/**
+ * Turn /programmes/{slug} into the right query.
+ * @param array $query_vars Parsed query vars.
+ * @return array
+ */
+
+function university_theme_resolve_programme_slug($query_vars)
+{
+    $slug = $query_vars['programme_slug'];
+
+    if (empty($slug)) {
+        return $query_vars;
+    }
+
+    $slug = sanitize_title($slug);
+    unset($query_vars['programme_slug']);
+
+    if (term_exists($slug, 'program-type')) {
+        $query_vars['program-type'] = $slug;
+    } else {
+        $query_vars['post_type'] = 'program';
+        $query_vars['program']   = $slug;
+        $query_vars['name']      = $slug;
+    }
+
+    return $query_vars;
+}
+
+add_filter('request', 'university_theme_resolve_programme_slug');
