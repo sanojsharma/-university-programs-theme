@@ -55,5 +55,12 @@
 				)
 			);
 			?>
+			<button
+				type="button"
+				class="button button--primary site-header__apply"
+				aria-haspopup="dialog"
+				aria-controls="lead-form-modal"
+				data-track="<?php echo program_track_attr( 'button', 'apply-now', 'header', 'componentButton' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in program_track_attr(). ?>"
+			><?php esc_html_e( 'Apply now', 'university-theme' ); ?></button>
 		</nav><!-- #site-navigation -->
 	</header><!-- #masthead -->

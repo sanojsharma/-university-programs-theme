@@ -431,3 +431,165 @@
 		animation: none;
 	}
 }
+
+// Lead form popup.
+
+.lead-modal {
+	width: min(720px, calc(100% - 32px));
+	max-height: calc(100vh - 32px);
+	padding: 0;
+	color: var(--ut-color-text);
+	background: var(--ut-color-surface);
+	border: 0;
+	border-radius: var(--ut-radius);
+	box-shadow: 0 25px 50px rgba(15, 23, 42, 0.25);
+
+	&::backdrop {
+		background: rgba(15, 23, 42, 0.6);
+	}
+
+	&__inner {
+		position: relative;
+		padding: 40px 32px 32px;
+
+		@media (max-width: 639px) {
+			padding: 32px 20px 24px;
+		}
+	}
+
+	&__close {
+		position: absolute;
+		top: 12px;
+		right: 12px;
+		width: 40px;
+		height: 40px;
+		font-size: 28px;
+		line-height: 1;
+		color: var(--ut-color-muted);
+		background: transparent;
+		border: 0;
+		border-radius: 50%;
+		cursor: pointer;
+
+		&:hover {
+			color: var(--ut-color-text);
+			background: var(--ut-color-bg-soft);
+		}
+
+		&:focus-visible {
+			outline: none;
+			box-shadow: var(--ut-focus);
+		}
+	}
+
+	&__title {
+		margin: 0 0 8px;
+		font-size: 1.5rem;
+
+		&:focus {
+			outline: none;
+		}
+	}
+
+	&__intro {
+		margin: 0 0 24px;
+		color: var(--ut-color-muted);
+	}
+
+	&__thanks {
+		padding: 24px 0 8px;
+		text-align: center;
+
+		p {
+			margin: 0 auto 24px;
+			max-width: 460px;
+		}
+	}
+}
+
+// Two-column form; full-width rows where needed.
+.lead-form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px 20px;
+
+	@media (max-width: 639px) {
+		grid-template-columns: 1fr;
+	}
+
+	&__field {
+		display: grid;
+		gap: 6px;
+		align-content: start;
+
+		&--full {
+			grid-column: 1 / -1;
+		}
+
+		label {
+			font-size: 0.875rem;
+			font-weight: 600;
+		}
+
+		input,
+		select {
+			width: 100%;
+			min-height: 44px;
+			padding: 10px 12px;
+			font: inherit;
+			color: inherit;
+			background: var(--ut-color-surface);
+			border: 1px solid #cbd5e1;
+			border-radius: 8px;
+
+			&:focus {
+				border-color: var(--ut-color-primary);
+				outline: none;
+				box-shadow: var(--ut-focus);
+			}
+		}
+
+		&.has-error {
+			input,
+			select {
+				border-color: #dc2626;
+			}
+		}
+	}
+
+	&__error {
+		margin: 0;
+		font-size: 0.8125rem;
+		color: #dc2626;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	&__consent {
+		margin: 4px 0 0;
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: var(--ut-color-muted);
+
+		a {
+			color: var(--ut-color-primary);
+		}
+	}
+
+	&__actions .button {
+		width: 100%;
+	}
+}
+
+// Header "Apply now" button.
+.site-header__apply {
+	margin-left: 16px;
+	padding: 10px 20px;
+}
+
+// Stop the page behind the popup from scrolling.
+html:has(.lead-modal[open]) {
+	overflow: hidden;
+}

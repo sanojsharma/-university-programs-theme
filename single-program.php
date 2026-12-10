@@ -54,18 +54,13 @@ while ( have_posts() ) :
 					<?php endif; ?>
 				</dl>
 
-				<div id="enquire" class="program-detail__actions">
-					<a
-						class="button button--primary"
-						href="<?php echo esc_url( university_theme_get_apply_url( $university_theme_id ) ); ?>"
-						data-track="<?php echo program_track_attr( 'link', 'apply-now', 'programme-overview', 'componentLink' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in program_track_attr(). ?>"
-					><?php esc_html_e( 'Apply now', 'university-theme' ); ?></a>
-
+				<div class="program-detail__actions">
 					<button
 						type="button"
-						class="button button--secondary"
+						class="button button--primary"
 						aria-haspopup="dialog"
 						aria-controls="lead-form-modal"
+						data-program-id="<?php echo esc_attr( $university_theme_id ); ?>"
 						data-track="<?php echo program_track_attr( 'button', 'open-enquiry-form', 'programme-overview', 'componentButton' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in program_track_attr(). ?>"
 					><?php esc_html_e( 'Enquire now', 'university-theme' ); ?></button>
 				</div>
