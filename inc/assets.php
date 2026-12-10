@@ -73,6 +73,13 @@ function university_theme_enqueue_frontend_assets() {
 	if ( university_theme_register_build_script( 'university-theme-frontend', 'frontend/index', array( 'university-theme-style' ) ) ) {
 		wp_enqueue_script( 'university-theme-frontend' );
 		wp_enqueue_style( 'university-theme-frontend' );
+
+		// Tracking endpoint for src/frontend/tracking.js.
+		wp_add_inline_script(
+			'university-theme-frontend',
+			'window.universityThemeTracking = ' . wp_json_encode( array( 'endpoint' => rest_url( 'programs/v1/track' ) ) ) . ';',
+			'before'
+		);
 	}
 }
 add_action( 'wp_enqueue_scripts', 'university_theme_enqueue_frontend_assets' );
