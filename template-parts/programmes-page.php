@@ -43,33 +43,38 @@ wp_interactivity_state(
 ob_start();
 ?>
 <main id="primary" class="site-main programmes">
-	<?php get_template_part( 'template-parts/breadcrumbs' ); ?>
-
 	<div
 		class="programmes__app"
 		data-wp-interactive="university/programs"
 		data-wp-init="callbacks.init"
 	>
-		<h1 class="programmes__title" data-wp-text="state.heading"><?php echo esc_html( $university_theme_heading ); ?></h1>
+		<header class="page-banner">
+			<div class="container">
+				<?php get_template_part( 'template-parts/breadcrumbs' ); ?>
+				<h1 class="page-banner__title programmes__title" data-wp-text="state.heading"><?php echo esc_html( $university_theme_heading ); ?></h1>
+			</div>
+		</header>
 
-		<?php get_template_part( 'template-parts/filter-bar' ); ?>
+		<div class="container programmes__body">
+			<?php get_template_part( 'template-parts/filter-bar' ); ?>
 
-		<p class="programmes__loader" role="status" data-wp-bind--hidden="!state.isLoading">
-			<?php esc_html_e( 'Loading programmes…', 'university-theme' ); ?>
-		</p>
+			<p class="programmes__loader" role="status" data-wp-bind--hidden="!state.isLoading">
+				<?php esc_html_e( 'Loading programmes…', 'university-theme' ); ?>
+			</p>
 
-		<div
-			id="programme-results"
-			class="programmes__results"
-			data-wp-bind--aria-busy="state.isLoading"
-			data-wp-class--is-loading="state.isLoading"
-		>
-			<?php echo $university_theme_results; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in university_theme_render_programmes(). ?>
+			<div
+				id="programme-results"
+				class="programmes__results"
+				data-wp-bind--aria-busy="state.isLoading"
+				data-wp-class--is-loading="state.isLoading"
+			>
+				<?php echo $university_theme_results; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in university_theme_render_programmes(). ?>
+			</div>
+
+			<p class="programmes__empty" data-wp-bind--hidden="!state.isEmpty">
+				<?php esc_html_e( 'No programmes found.', 'university-theme' ); ?>
+			</p>
 		</div>
-
-		<p class="programmes__empty" data-wp-bind--hidden="!state.isEmpty">
-			<?php esc_html_e( 'No programmes found.', 'university-theme' ); ?>
-		</p>
 	</div>
 </main>
 <?php

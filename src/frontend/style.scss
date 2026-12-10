@@ -1,25 +1,124 @@
-// Frontend component styles. Phase 6 replaces the token values with the Figma ones.
+// Frontend component styles. Tokens come from the Figma variables.
 
-:root {
-	--ut-color-primary: #1d4ed8;
-	--ut-color-primary-dark: #1e3a8a;
-	--ut-color-text: #0f172a;
-	--ut-color-muted: #64748b;
-	--ut-color-border: #e2e8f0;
-	--ut-color-surface: #fff;
-	--ut-color-bg-soft: #f8fafc;
-	--ut-radius: 12px;
-	--ut-gap: 24px;
-	--ut-container: 1200px;
-	--ut-focus: 0 0 0 3px rgba(29, 78, 216, 0.45);
+// Self-hosted brand font (Figma: Font/Family/Brand). One variable file covers 400-700.
+@font-face {
+	font-family: "Lexend Deca";
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url(../../assets/fonts/lexend-deca-latin.woff2) format("woff2");
 }
 
-// Layout container for programme pages.
-.programmes,
+:root {
+	// Brand palette (Figma variables).
+	--ut-color-darkest: #111d2f;
+	--ut-color-navy: #082b40;
+	--ut-color-navy-mid: #00374e;
+	--ut-color-daybreak: #1b4c61;
+	--ut-color-slate: #b6c6cd;
+	--ut-color-light: #d7e0e3;
+	--ut-color-accent: #fbcb3b;
+	--ut-color-mint: #75e0aa;
+	--ut-color-mint-light: #bff0d7;
+	--ut-color-white: #fff;
+	--ut-color-motif: #486f80;
+	--ut-color-cream: #fef8e4;
+	--ut-color-charcoal: #383a31;
+	--ut-color-stone: #dbdbd3;
+	--ut-color-success: #2e7d32;
+	--ut-color-error: #af4448;
+
+	// Component tokens, now pointing at the brand palette.
+	--ut-color-primary: var(--ut-color-navy-mid);
+	--ut-color-primary-dark: var(--ut-color-navy);
+	--ut-color-text: var(--ut-color-darkest);
+	--ut-color-muted: var(--ut-color-daybreak);
+	--ut-color-border: var(--ut-color-light);
+	--ut-color-surface: var(--ut-color-white);
+	--ut-color-bg-soft: var(--ut-color-light);
+
+	// Typography.
+	--ut-font-family: "Lexend Deca", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--ut-font-size-sm: 1rem;
+	--ut-font-size-md: 1.125rem;
+	--ut-font-size-xl: 1.5rem;
+	--ut-font-size-3xl: 2rem;
+	--ut-font-size-4xl: 2.5rem;
+	--ut-line-height-sm: 1.75rem;
+	--ut-line-height-2xl: 3rem;
+	--ut-line-height-xl: 3.625rem;
+
+	// Spacing.
+	--ut-space-xs: 4px;
+	--ut-space-sm: 8px;
+	--ut-space-md: 16px;
+	--ut-space-20: 20px;
+	--ut-space-lg: 24px;
+	--ut-space-xl: 32px;
+	--ut-space-2xl: 48px;
+	--ut-space-section: 80px;
+
+	// Layout and shape.
+	--ut-gap: 28px;
+	--ut-container: 1196px;
+	--ut-content-width: 800px;
+	--ut-radius: 16px;
+	--ut-radius-lg: 24px;
+	--ut-radius-pill: 1000px;
+	--ut-shadow:
+		0 2px 5px rgba(0, 0, 0, 0.15),
+		0 10px 16px rgba(0, 0, 0, 0.24),
+		0 0 0.5px rgba(0, 0, 0, 0.12);
+	--ut-focus: 0 0 0 3px var(--ut-color-accent), 0 0 0 5px var(--ut-color-darkest);
+}
+
+// Base typography (loads after Underscores' style.css, so these win).
+body,
+button,
+input,
+select,
+optgroup,
+textarea {
+	font-family: var(--ut-font-family);
+	font-size: var(--ut-font-size-md);
+	line-height: var(--ut-line-height-sm);
+	color: var(--ut-color-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-weight: 700;
+}
+
+// Shared centred content width (1196px in Figma).
+.container {
+	width: min(100% - 40px, var(--ut-container));
+	margin-inline: auto;
+}
+
+// Layout container for the programme detail page.
 .program-detail {
 	max-width: var(--ut-container);
 	margin: 0 auto;
 	padding: 32px 20px 64px;
+}
+
+// Short 75px rule under headings (Figma "Motif").
+@mixin ut-motif($align: left) {
+	content: "";
+	display: block;
+	width: 75px;
+	height: 4px;
+	margin-top: 10px;
+	background: var(--ut-color-motif);
+
+	@if $align == center {
+		margin-inline: auto;
+	}
 }
 
 // Card grid: 3 / 2 / 1 columns.
@@ -37,19 +136,20 @@
 	}
 }
 
-// Program card. The title link is stretched over the whole card.
+// Program card (Figma "Feature Box", 1:2452). The title link is stretched over the whole card.
 .program-card {
 	position: relative;
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
-	background: var(--ut-color-surface);
-	border: 1px solid var(--ut-color-border);
-	border-radius: var(--ut-radius);
+	container-type: inline-size;
+	color: var(--ut-color-cream);
+	background: var(--ut-color-navy-mid);
+	border-radius: var(--ut-radius) var(--ut-radius) var(--ut-radius-lg) var(--ut-radius-lg);
 	transition: box-shadow 0.2s ease, transform 0.2s ease;
 
 	&:hover {
-		box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+		box-shadow: var(--ut-shadow);
 		transform: translateY(-2px);
 	}
 
@@ -58,9 +158,11 @@
 		box-shadow: var(--ut-focus);
 	}
 
+	// overflow: hidden lets aspect-ratio win over the image's own height.
 	&__media {
-		aspect-ratio: 3 / 2;
-		background: var(--ut-color-bg-soft);
+		aspect-ratio: 680 / 362;
+		overflow: hidden;
+		background: var(--ut-color-navy);
 	}
 
 	&__image {
@@ -74,18 +176,27 @@
 		display: flex;
 		flex: 1;
 		flex-direction: column;
-		gap: 12px;
-		padding: 20px;
+		padding: var(--ut-space-20) var(--ut-space-20) var(--ut-space-lg);
 	}
 
+	// 24px in a narrow (3-column) card, the Figma 32px once the card is wide enough.
 	&__title {
 		margin: 0;
-		font-size: 1.125rem;
-		line-height: 1.35;
+		font-size: var(--ut-font-size-xl);
+		line-height: 1.4;
+
+		&::after {
+			@include ut-motif;
+		}
+
+		@container (min-width: 520px) {
+			font-size: var(--ut-font-size-3xl);
+			line-height: var(--ut-line-height-2xl);
+		}
 	}
 
 	&__link {
-		color: var(--ut-color-text);
+		color: var(--ut-color-accent);
 		text-decoration: none;
 
 		&::after {
@@ -99,26 +210,38 @@
 		}
 
 		&:hover {
-			color: var(--ut-color-primary);
+			text-decoration: underline;
+			text-underline-offset: 0.15em;
+		}
+	}
+
+	&__excerpt {
+		margin: var(--ut-space-lg) 0;
+
+		@container (min-width: 520px) {
+			margin-block: 36px;
 		}
 	}
 
 	&__meta {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 8px 20px;
+		gap: var(--ut-space-sm) var(--ut-space-lg);
 		margin: auto 0 0;
-		font-size: 0.875rem;
+		padding-top: var(--ut-space-md);
+		font-size: var(--ut-font-size-sm);
+		border-top: 1px solid rgba(255, 255, 255, 0.15);
 	}
 
 	&__fact {
 		dt {
-			color: var(--ut-color-muted);
+			color: var(--ut-color-slate);
 		}
 
 		dd {
 			margin: 0;
-			font-weight: 600;
+			font-weight: 700;
+			color: var(--ut-color-white);
 		}
 	}
 }
@@ -152,17 +275,69 @@
 	}
 }
 
+// Full-width navy title banner (Figma 1:2367): yellow H1 with the motif below.
+.page-banner {
+	padding-block: var(--ut-space-section);
+	color: var(--ut-color-white);
+	text-align: center;
+	background: var(--ut-color-navy);
+
+	&__title {
+		margin: 0;
+		font-size: var(--ut-font-size-3xl);
+		line-height: var(--ut-line-height-2xl);
+		color: var(--ut-color-accent);
+
+		&::after {
+			@include ut-motif(center);
+		}
+	}
+
+	// Breadcrumbs on the dark banner.
+	.breadcrumbs {
+		margin-bottom: var(--ut-space-lg);
+
+		&__list {
+			justify-content: center;
+		}
+
+		&__item:not(:last-child)::after,
+		[aria-current="page"] {
+			color: var(--ut-color-slate);
+		}
+
+		a {
+			color: var(--ut-color-white);
+		}
+	}
+
+	@media (max-width: 639px) {
+		padding-block: var(--ut-space-2xl);
+	}
+}
+
 // Archive and type pages.
-.programmes__title {
-	margin: 0 0 32px;
+.programmes__body {
+	padding-block: var(--ut-space-section);
+
+	@media (max-width: 639px) {
+		padding-block: var(--ut-space-2xl);
+	}
 }
 
 .programmes__group {
-	margin-bottom: 48px;
+	margin-bottom: var(--ut-space-2xl);
 }
 
 .programmes__group-title {
-	margin: 0 0 20px;
+	margin: 0 0 var(--ut-space-xl);
+	font-size: var(--ut-font-size-3xl);
+	line-height: var(--ut-line-height-2xl);
+	color: var(--ut-color-navy-mid);
+
+	&::after {
+		@include ut-motif;
+	}
 
 	a {
 		color: inherit;
@@ -179,13 +354,15 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	padding: 12px 22px;
-	font-size: 1rem;
-	font-weight: 600;
-	line-height: 1.2;
+	gap: 10px;
+	padding: var(--ut-space-sm) var(--ut-space-20);
+	font-family: inherit;
+	font-size: var(--ut-font-size-md);
+	font-weight: 400;
+	line-height: var(--ut-line-height-sm);
 	text-decoration: none;
-	border: 2px solid var(--ut-color-primary);
-	border-radius: 999px;
+	border: 1px solid transparent;
+	border-radius: var(--ut-radius-pill);
 	cursor: pointer;
 	transition: background-color 0.2s ease, color 0.2s ease;
 
@@ -194,22 +371,25 @@
 		box-shadow: var(--ut-focus);
 	}
 
+	// Figma "Buttons Pill": yellow with navy text.
 	&--primary {
-		color: #fff;
-		background: var(--ut-color-primary);
+		color: var(--ut-color-navy-mid);
+		background: var(--ut-color-accent);
+		border-color: var(--ut-color-accent);
 
 		&:hover {
-			background: var(--ut-color-primary-dark);
-			border-color: var(--ut-color-primary-dark);
+			color: var(--ut-color-navy-mid);
+			background: color-mix(in srgb, var(--ut-color-accent) 85%, #000);
 		}
 	}
 
 	&--secondary {
 		color: var(--ut-color-primary);
 		background: transparent;
+		border-color: var(--ut-color-primary);
 
 		&:hover {
-			color: #fff;
+			color: var(--ut-color-white);
 			background: var(--ut-color-primary);
 		}
 	}
@@ -332,35 +512,47 @@
 }
 
 .related-programmes__title {
-	margin: 0 0 24px;
-}
-// Programmes filter bar and loading / empty states.
+	margin: 0 0 var(--ut-space-xl);
+	font-size: var(--ut-font-size-3xl);
+	line-height: var(--ut-line-height-2xl);
+	color: var(--ut-color-navy-mid);
 
+	&::after {
+		@include ut-motif;
+	}
+}
+
+// Programmes filter bar and loading / empty states.
 .programme-filter {
-	margin-bottom: 32px;
+	margin-bottom: 40px;
 
 	&__list {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: 8px;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
+	// Pill states: outline (idle) → light fill (hover) → navy with yellow text (active),
+	// the same navy + yellow pairing as the programme cards.
 	&__link {
 		display: inline-block;
-		padding: 8px 18px;
-		font-weight: 600;
-		color: var(--ut-color-text);
+		padding: var(--ut-space-sm) var(--ut-space-20);
+		font-weight: 700;
+		color: var(--ut-color-navy-mid);
 		text-decoration: none;
-		background: var(--ut-color-surface);
-		border: 1px solid var(--ut-color-border);
-		border-radius: 999px;
+		background: var(--ut-color-white);
+		border: 2px solid var(--ut-color-motif);
+		border-radius: var(--ut-radius-pill);
 		transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
 		&:hover {
-			border-color: var(--ut-color-primary);
+			color: var(--ut-color-navy-mid);
+			background: var(--ut-color-light);
+			border-color: var(--ut-color-navy-mid);
 		}
 
 		&:focus-visible {
@@ -370,9 +562,15 @@
 
 		&.is-active,
 		&[aria-current="page"] {
-			color: #fff;
-			background: var(--ut-color-primary);
-			border-color: var(--ut-color-primary);
+			color: var(--ut-color-accent);
+			background: var(--ut-color-navy-mid);
+			border-color: var(--ut-color-navy-mid);
+
+			&:hover {
+				color: var(--ut-color-accent);
+				background: var(--ut-color-navy);
+				border-color: var(--ut-color-navy);
+			}
 		}
 	}
 }
@@ -432,47 +630,57 @@
 	}
 }
 
-// Lead form popup.
-
+// Lead form popup (Figma 1:3535) and thank-you screen (1:3582).
 .lead-modal {
-	width: min(720px, calc(100% - 32px));
+	width: min(780px, calc(100% - 32px));
 	max-height: calc(100vh - 32px);
 	padding: 0;
-	color: var(--ut-color-text);
-	background: var(--ut-color-surface);
+	overflow: auto;
+	color: var(--ut-color-navy-mid);
+	background: var(--ut-color-white);
 	border: 0;
 	border-radius: var(--ut-radius);
-	box-shadow: 0 25px 50px rgba(15, 23, 42, 0.25);
+	box-shadow: var(--ut-shadow);
 
 	&::backdrop {
-		background: rgba(15, 23, 42, 0.6);
+		background: rgba(17, 29, 47, 0.7);
 	}
 
-	&__inner {
-		position: relative;
-		padding: 40px 32px 32px;
+	// Title bar stays in view while the form scrolls on short screens.
+	&__header {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		gap: var(--ut-space-xl);
+		padding: var(--ut-space-20) var(--ut-space-xl);
+		background: var(--ut-color-white);
+		border-bottom: 1px solid var(--ut-color-light);
+	}
 
-		@media (max-width: 639px) {
-			padding: 32px 20px 24px;
-		}
+	&__title {
+		flex: 1;
+		margin: 0;
+		font-size: var(--ut-font-size-3xl);
+		line-height: var(--ut-line-height-2xl);
+		color: var(--ut-color-charcoal);
 	}
 
 	&__close {
-		position: absolute;
-		top: 12px;
-		right: 12px;
-		width: 40px;
-		height: 40px;
-		font-size: 28px;
-		line-height: 1;
-		color: var(--ut-color-muted);
+		display: inline-flex;
+		flex-shrink: 0;
+		padding: var(--ut-space-sm);
 		background: transparent;
 		border: 0;
-		border-radius: 50%;
+		border-radius: 8px;
 		cursor: pointer;
 
+		img {
+			display: block;
+		}
+
 		&:hover {
-			color: var(--ut-color-text);
 			background: var(--ut-color-bg-soft);
 		}
 
@@ -482,114 +690,1377 @@
 		}
 	}
 
-	&__title {
-		margin: 0 0 8px;
-		font-size: 1.5rem;
-
-		&:focus {
-			outline: none;
-		}
-	}
-
-	&__intro {
-		margin: 0 0 24px;
-		color: var(--ut-color-muted);
-	}
-
 	&__thanks {
-		padding: 24px 0 8px;
-		text-align: center;
+		padding: var(--ut-space-xl);
+	}
 
-		p {
-			margin: 0 auto 24px;
-			max-width: 460px;
+	@media (max-width: 639px) {
+
+		&__header {
+			padding: var(--ut-space-md) var(--ut-space-20);
+		}
+
+		&__title {
+			font-size: var(--ut-font-size-xl);
+			line-height: 1.3;
+		}
+
+		&__thanks {
+			padding: var(--ut-space-20);
 		}
 	}
 }
 
-// Two-column form; full-width rows where needed.
 .lead-form {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 16px 20px;
+	// Two columns; "I am enquiring as" spans both.
+	&__fields {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: var(--ut-space-md);
+		padding: 0 var(--ut-space-xl) var(--ut-space-xl);
 
-	@media (max-width: 639px) {
-		grid-template-columns: 1fr;
+		@media (max-width: 639px) {
+			grid-template-columns: 1fr;
+			padding: 0 var(--ut-space-20) var(--ut-space-lg);
+		}
 	}
 
 	&__field {
-		display: grid;
-		gap: 6px;
-		align-content: start;
+		display: flex;
+		flex-direction: column;
 
 		&--full {
 			grid-column: 1 / -1;
 		}
 
 		label {
-			font-size: 0.875rem;
-			font-weight: 600;
+			padding: 28px 0 var(--ut-space-sm);
+			font-weight: 700;
+			color: var(--ut-color-navy-mid);
+
+			@media (max-width: 639px) {
+				padding-top: var(--ut-space-20);
+			}
 		}
 
 		input,
 		select {
 			width: 100%;
-			min-height: 44px;
-			padding: 10px 12px;
+			height: 45px;
+			padding: 5px var(--ut-space-20);
 			font: inherit;
-			color: inherit;
-			background: var(--ut-color-surface);
-			border: 1px solid #cbd5e1;
+			color: var(--ut-color-navy-mid);
+			background-color: var(--ut-color-white);
+			border: 2px solid var(--ut-color-motif);
 			border-radius: 8px;
 
 			&:focus {
-				border-color: var(--ut-color-primary);
+				border-color: var(--ut-color-navy-mid);
 				outline: none;
 				box-shadow: var(--ut-focus);
 			}
 		}
 
+		// Native select with the Figma chevron.
+		select {
+			padding-right: 48px;
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M2 5.5l6 6 6-6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+			background-repeat: no-repeat;
+			background-position: right 20px center;
+			background-size: 16px;
+			appearance: none;
+			cursor: pointer;
+		}
+
 		&.has-error {
+
 			input,
 			select {
-				border-color: #dc2626;
+				border-color: var(--ut-color-error);
 			}
 		}
 	}
 
+	&__required {
+		margin-left: 6px;
+		color: var(--ut-color-error);
+	}
+
+	// Fixed "+91" shown inside the phone field.
+	&__phone {
+		position: relative;
+
+		input {
+			padding-left: 56px;
+		}
+	}
+
+	&__prefix {
+		position: absolute;
+		top: 50%;
+		left: 18px;
+		font-size: var(--ut-font-size-sm);
+		transform: translateY(-50%);
+		pointer-events: none;
+	}
+
 	&__error {
-		margin: 0;
-		font-size: 0.8125rem;
-		color: #dc2626;
+		margin: 6px 0 0;
+		font-size: var(--ut-font-size-sm);
+		line-height: 1.4;
+		color: var(--ut-color-error);
 
 		&[hidden] {
 			display: none;
 		}
 	}
 
-	&__consent {
-		margin: 4px 0 0;
-		font-size: 0.8125rem;
-		line-height: 1.5;
-		color: var(--ut-color-muted);
+	// Consent text and Submit, divided from the fields.
+	&__footer {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--ut-space-md);
+		padding: var(--ut-space-md) var(--ut-space-xl) var(--ut-space-20);
+		border-top: 1px solid var(--ut-color-stone);
 
-		a {
-			color: var(--ut-color-primary);
+		@media (max-width: 639px) {
+			padding-inline: var(--ut-space-20);
 		}
 	}
 
-	&__actions .button {
-		width: 100%;
+	&__consent {
+		margin: 0;
+
+		@media (max-width: 639px) {
+			font-size: var(--ut-font-size-sm);
+			line-height: 1.6;
+		}
+
+		a {
+			color: inherit;
+			text-decoration: underline;
+		}
+	}
+
+	// Figma uses the 8px "rounded" button shape here, not the pill.
+	&__submit {
+		border-radius: 8px;
 	}
 }
 
-// Header "Apply now" button.
-.site-header__apply {
-	margin-left: 16px;
-	padding: 10px 20px;
+// Thank-you message (Figma "Toasts").
+.lead-toast {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--ut-space-sm);
+	padding: var(--ut-space-md);
+	color: var(--ut-color-white);
+	background: var(--ut-color-success);
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		box-shadow: var(--ut-focus);
+	}
+
+	&__icon {
+		flex-shrink: 0;
+	}
+
+	&__text {
+		margin: 0;
+		letter-spacing: 0.005em;
+	}
+
+	&__title {
+		display: block;
+	}
 }
 
 // Stop the page behind the popup from scrolling.
 html:has(.lead-modal[open]) {
 	overflow: hidden;
+}
+
+// Site header (Figma 2001:363).
+.site-header {
+	position: relative;
+	color: var(--ut-color-white);
+	background: var(--ut-color-darkest);
+
+	&__top {
+		display: flex;
+		align-items: center;
+		gap: 41px;
+		min-height: 93px;
+		padding-top: 14px;
+	}
+
+	&__brand {
+		margin-inline-end: auto;
+	}
+
+	.site-logo img,
+	.custom-logo {
+		display: block;
+		width: auto;
+		height: 73px;
+	}
+
+	// Second bar: 4px navy line with the UK link sitting over it.
+	&__bar {
+		position: relative;
+		height: 62px;
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: 25px;
+			right: 0;
+			left: 0;
+			height: 4px;
+			background: var(--ut-color-navy);
+		}
+	}
+
+	&__bar-inner {
+		position: relative;
+		display: flex;
+		justify-content: flex-end;
+		padding-top: 3px;
+	}
+
+	&__utility {
+		display: flex;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		a {
+			display: block;
+			padding: var(--ut-space-sm) var(--ut-space-20);
+			font-weight: 700;
+			color: var(--ut-color-accent);
+			text-decoration: underline dotted;
+			text-underline-offset: 0.3em;
+			background: var(--ut-color-darkest);
+
+			&:focus-visible {
+				outline: none;
+				box-shadow: var(--ut-focus);
+			}
+		}
+	}
+}
+
+.main-navigation {
+	display: block;
+	width: auto;
+
+	ul {
+		display: flex;
+		gap: 41px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	a {
+		font-weight: 700;
+		color: var(--ut-color-slate);
+		text-decoration: none;
+
+		&:hover,
+		&:focus-visible {
+			color: var(--ut-color-white);
+		}
+	}
+
+	.current-menu-item > a,
+	.current-menu-ancestor > a {
+		color: var(--ut-color-white);
+	}
+}
+
+.menu-toggle {
+	display: none;
+}
+
+@media (max-width: 1023px) {
+
+	.site-header__top {
+		gap: var(--ut-space-md);
+	}
+
+	.menu-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		color: var(--ut-color-white);
+		background: transparent;
+		border: 1px solid var(--ut-color-slate);
+		border-radius: 8px;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: none;
+			box-shadow: var(--ut-focus);
+		}
+	}
+
+	// Three bars drawn with one element and two shadows.
+	.menu-toggle__bars {
+		width: 20px;
+		height: 2px;
+		background: currentcolor;
+		box-shadow: 0 -6px currentcolor, 0 6px currentcolor;
+	}
+
+	.main-navigation {
+		order: 3;
+
+		ul {
+			position: absolute;
+			top: 100%;
+			right: 0;
+			left: 0;
+			z-index: 20;
+			display: none;
+			flex-direction: column;
+			gap: 0;
+			padding: var(--ut-space-sm) 20px var(--ut-space-md);
+			background: var(--ut-color-darkest);
+		}
+
+		&.toggled ul {
+			display: flex;
+		}
+
+		a {
+			display: block;
+			padding: 12px 0;
+		}
+	}
+
+	.site-header .site-logo img,
+	.site-header .custom-logo {
+		height: 56px;
+	}
+}
+
+@media (max-width: 639px) {
+
+	.site-header__top {
+		gap: var(--ut-space-sm);
+	}
+
+	.site-header .site-logo img,
+	.site-header .custom-logo {
+		height: 44px;
+	}
+
+	.site-header__apply {
+		padding-inline: var(--ut-space-md);
+		font-size: var(--ut-font-size-sm);
+	}
+}
+
+// Site footer (Figma 2001:677).
+.site-footer {
+	color: var(--ut-color-white);
+
+	a {
+		color: var(--ut-color-accent);
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+
+		&:focus-visible {
+			outline: none;
+			text-decoration: underline;
+			box-shadow: var(--ut-focus);
+		}
+	}
+
+	&__main {
+		padding-block: 50px;
+		background: linear-gradient(0deg, var(--ut-color-daybreak) 1.5%, var(--ut-color-darkest) 98.5%);
+	}
+
+	&__inner {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--ut-space-2xl);
+	}
+
+	&__info {
+		display: flex;
+		flex-direction: column;
+		gap: var(--ut-space-20);
+		width: 320px;
+	}
+
+	.site-logo img,
+	.custom-logo {
+		display: block;
+		width: auto;
+		height: 63px;
+	}
+
+	&__address {
+		margin: 0;
+		font-style: normal;
+		line-height: 23px;
+	}
+
+	&__phone {
+		margin: var(--ut-space-sm) 0 0;
+	}
+
+	&__links {
+		margin: 0;
+		padding: 0;
+		line-height: 36px;
+		list-style: none;
+	}
+
+	&__social {
+		text-align: right;
+	}
+
+	&__heading {
+		margin: 0 0 var(--ut-space-20);
+		font-size: var(--ut-font-size-xl);
+		line-height: 1;
+		color: var(--ut-color-white);
+	}
+
+	&__bottom {
+		padding: 40px 10px 30px;
+		text-align: center;
+		background: var(--ut-color-darkest);
+	}
+
+	&__legal {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 35px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		a {
+			color: var(--ut-color-white);
+		}
+	}
+
+	&__copyright {
+		margin: 0;
+		padding-block: var(--ut-space-20);
+		color: var(--ut-color-slate);
+	}
+}
+
+.social-links {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 18px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	&__link {
+		display: block;
+		border-radius: 4px;
+
+		img {
+			display: block;
+			transition: opacity 0.2s ease;
+		}
+
+		&:hover img {
+			opacity: 0.85;
+		}
+	}
+}
+
+@media (max-width: 767px) {
+
+	.site-footer__inner {
+		flex-direction: column;
+	}
+
+	.site-footer__info {
+		width: 100%;
+	}
+
+	.site-footer__social {
+		text-align: left;
+	}
+
+	.social-links {
+		justify-content: flex-start;
+	}
+
+	.site-footer__legal {
+		gap: var(--ut-space-md) var(--ut-space-lg);
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Blog posts, pages, archives, search and 404 (Underscores templates).
+// A centred reading column; the programme templates have their own layout.
+// ---------------------------------------------------------------------------
+
+// Default link colours. :where() keeps specificity at zero, so components
+// (cards, filter pills, header, footer) keep their own link and hover colours.
+:where(a) {
+	color: var(--ut-color-navy-mid);
+}
+
+:where(a:hover) {
+	color: var(--ut-color-daybreak);
+}
+
+:where(a:focus-visible) {
+	outline: none;
+	box-shadow: var(--ut-focus);
+}
+
+.site-main:not(.programmes, .program-detail, .home-page) > *,
+.widget-area {
+	width: min(100% - 40px, var(--ut-content-width));
+	margin-inline: auto;
+}
+
+.site-main:not(.programmes, .program-detail, .home-page) {
+	padding-block: var(--ut-space-section) var(--ut-space-2xl);
+
+	@media (max-width: 639px) {
+		padding-top: var(--ut-space-2xl);
+	}
+}
+
+// Page / archive / post titles with the Figma motif underneath.
+.page-header,
+.entry-header {
+	margin-bottom: var(--ut-space-xl);
+}
+
+.page-title,
+.entry-title {
+	margin: 0;
+	font-size: var(--ut-font-size-4xl);
+	line-height: 1.25;
+	color: var(--ut-color-navy-mid);
+
+	&::after {
+		@include ut-motif;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	@media (max-width: 639px) {
+		font-size: var(--ut-font-size-3xl);
+	}
+}
+
+.archive-description {
+	margin-top: var(--ut-space-md);
+	color: var(--ut-color-muted);
+}
+
+// Blog index / archive: one post after another, divided by a rule.
+.site-main > article + article {
+	padding-top: var(--ut-space-2xl);
+	border-top: 1px solid var(--ut-color-border);
+}
+
+.site-main > article {
+	margin-bottom: var(--ut-space-2xl);
+}
+
+// List views use h2 titles: a step smaller than a single post.
+.blog,
+.archive,
+.search {
+
+	.entry-title {
+		font-size: var(--ut-font-size-3xl);
+		line-height: var(--ut-line-height-2xl);
+	}
+}
+
+.entry-meta,
+.entry-footer {
+	font-size: var(--ut-font-size-sm);
+	color: var(--ut-color-muted);
+
+	a {
+		color: inherit;
+	}
+}
+
+.entry-meta {
+	margin-top: var(--ut-space-md);
+}
+
+.entry-footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ut-space-sm) var(--ut-space-lg);
+	margin-top: var(--ut-space-lg);
+}
+
+.post-thumbnail img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-bottom: var(--ut-space-lg);
+	border-radius: var(--ut-radius);
+}
+
+// Post and page body content.
+.entry-content,
+.page-content {
+
+	> * {
+		margin-block: 0 var(--ut-space-lg);
+	}
+
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		margin-top: var(--ut-space-2xl);
+		color: var(--ut-color-navy-mid);
+	}
+
+	h2 {
+		font-size: var(--ut-font-size-3xl);
+		line-height: var(--ut-line-height-2xl);
+	}
+
+	h3 {
+		font-size: var(--ut-font-size-xl);
+		line-height: 1.4;
+	}
+
+	h4 {
+		font-size: 1.25rem;
+	}
+
+	h5,
+	h6 {
+		font-size: var(--ut-font-size-md);
+	}
+
+	ul,
+	ol {
+		padding-left: 1.5em;
+	}
+
+	li + li {
+		margin-top: var(--ut-space-xs);
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+		border-radius: var(--ut-radius);
+	}
+
+	figcaption,
+	.wp-caption-text {
+		margin-top: var(--ut-space-sm);
+		font-size: var(--ut-font-size-sm);
+		color: var(--ut-color-muted);
+		text-align: center;
+	}
+
+	blockquote {
+		margin-inline: 0;
+		padding: var(--ut-space-md) var(--ut-space-lg);
+		font-size: 1.25rem;
+		background: var(--ut-color-bg-soft);
+		border-left: 4px solid var(--ut-color-accent);
+		border-radius: 0 var(--ut-radius) var(--ut-radius) 0;
+
+		p:last-child {
+			margin-bottom: 0;
+		}
+
+		cite {
+			display: block;
+			margin-top: var(--ut-space-sm);
+			font-size: var(--ut-font-size-sm);
+			font-style: normal;
+			color: var(--ut-color-muted);
+		}
+	}
+
+	hr {
+		height: 1px;
+		margin-block: var(--ut-space-2xl);
+		background: var(--ut-color-border);
+		border: 0;
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--ut-font-size-sm);
+	}
+
+	th,
+	td {
+		padding: var(--ut-space-sm) 12px;
+		text-align: left;
+		border-bottom: 1px solid var(--ut-color-border);
+	}
+
+	th {
+		color: var(--ut-color-navy-mid);
+	}
+
+	code,
+	pre {
+		font-size: 0.9em;
+		background: var(--ut-color-bg-soft);
+		border-radius: 6px;
+	}
+
+	code {
+		padding: 0.1em 0.35em;
+	}
+
+	pre {
+		padding: var(--ut-space-md);
+		overflow-x: auto;
+	}
+
+	.more-link {
+		font-weight: 700;
+	}
+
+	// Core "Buttons" block uses the Figma pill.
+	.wp-block-button__link {
+		padding: var(--ut-space-sm) var(--ut-space-20);
+		color: var(--ut-color-navy-mid);
+		background: var(--ut-color-accent);
+		border-radius: var(--ut-radius-pill);
+	}
+}
+
+.page-links {
+	font-weight: 700;
+}
+
+// Previous / next post and older / newer posts.
+.post-navigation,
+.posts-navigation {
+	margin-block: var(--ut-space-2xl);
+
+	.nav-links {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--ut-space-lg);
+	}
+
+	.nav-next {
+		margin-left: auto;
+		text-align: right;
+	}
+
+	a {
+		font-weight: 700;
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+}
+
+.nav-subtitle {
+	display: block;
+	font-size: var(--ut-font-size-sm);
+	font-weight: 400;
+	color: var(--ut-color-muted);
+}
+
+// Shared form controls (search, comments). :where() keeps specificity at zero,
+// so component styles such as the lead form always win.
+:where(
+	input[type="text"],
+	input[type="email"],
+	input[type="url"],
+	input[type="search"],
+	input[type="tel"],
+	input[type="password"],
+	textarea
+) {
+	width: 100%;
+	padding: 10px 14px;
+	color: var(--ut-color-text);
+	background: var(--ut-color-white);
+	border: 1px solid var(--ut-color-slate);
+	border-radius: 8px;
+
+	&:focus {
+		outline: none;
+		border-color: var(--ut-color-navy-mid);
+		box-shadow: var(--ut-focus);
+	}
+}
+
+.search-form {
+	display: flex;
+	gap: var(--ut-space-sm);
+
+	label {
+		flex: 1;
+	}
+}
+
+.search-submit,
+.comment-form .submit {
+	padding: var(--ut-space-sm) var(--ut-space-20);
+	font-family: inherit;
+	font-size: var(--ut-font-size-md);
+	color: var(--ut-color-navy-mid);
+	background: var(--ut-color-accent);
+	border: 1px solid var(--ut-color-accent);
+	border-radius: var(--ut-radius-pill);
+	cursor: pointer;
+
+	&:hover {
+		background: color-mix(in srgb, var(--ut-color-accent) 85%, #000);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--ut-focus);
+	}
+}
+
+// Comments.
+.comments-area {
+	margin-top: var(--ut-space-2xl);
+	padding-top: var(--ut-space-2xl);
+	border-top: 1px solid var(--ut-color-border);
+}
+
+.comments-title,
+.comment-reply-title {
+	font-size: var(--ut-font-size-xl);
+	color: var(--ut-color-navy-mid);
+}
+
+.comment-list {
+	margin: 0 0 var(--ut-space-2xl);
+	padding: 0;
+	list-style: none;
+
+	.children {
+		padding-left: var(--ut-space-lg);
+		list-style: none;
+	}
+}
+
+.comment-body {
+	margin-bottom: var(--ut-space-lg);
+	padding: var(--ut-space-20);
+	background: var(--ut-color-bg-soft);
+	border-radius: var(--ut-radius);
+}
+
+.comment-meta {
+	margin-bottom: var(--ut-space-sm);
+	font-size: var(--ut-font-size-sm);
+
+	.avatar {
+		float: left;
+		margin-right: 12px;
+		border-radius: 50%;
+	}
+}
+
+.comment-metadata a {
+	color: var(--ut-color-muted);
+}
+
+.comment-form p {
+	margin: 0 0 var(--ut-space-md);
+}
+
+.comment-form label {
+	display: block;
+	margin-bottom: var(--ut-space-xs);
+	font-weight: 700;
+}
+
+// "Save my name…" checkbox sits beside its label.
+.comment-form .comment-form-cookies-consent {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--ut-space-sm);
+
+	input {
+		margin-top: 0.4em;
+	}
+
+	label {
+		display: inline;
+		margin: 0;
+		font-weight: 400;
+	}
+}
+
+// Sidebar widgets, below the content.
+.widget-area {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: var(--ut-space-xl);
+	padding-block: var(--ut-space-2xl) var(--ut-space-section);
+	border-top: 1px solid var(--ut-color-border);
+}
+
+.widget {
+	margin: 0;
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li + li {
+		margin-top: var(--ut-space-sm);
+	}
+}
+
+.widget-title,
+.widget .wp-block-heading {
+	margin: 0 0 var(--ut-space-md);
+	font-size: var(--ut-font-size-xl);
+	color: var(--ut-color-navy-mid);
+}
+
+// 404 / no results.
+.error-404 .page-content,
+.no-results .page-content {
+	color: var(--ut-color-muted);
+}
+
+// ==========================================================================
+// Home page (Figma 2001:362)
+// ==========================================================================
+
+// Hero slider (2001:404): scroll-snap track, labelled arrows and dots, no autoplay.
+.hero-slider {
+	position: relative;
+	background: var(--ut-color-navy);
+
+	&__track {
+		display: flex;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	}
+
+	&__arrow {
+		position: absolute;
+		top: 40%;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: var(--ut-space-lg) 28px;
+		background: rgb(0 55 78 / 80%);
+		border: 0;
+		cursor: pointer;
+		transform: translateY(-50%);
+		transition: background-color 0.2s ease, opacity 0.2s ease;
+
+		img {
+			display: block;
+			filter: drop-shadow(0 4px 4px rgb(0 0 0 / 25%));
+		}
+
+		&:hover {
+			background: var(--ut-color-navy-mid);
+		}
+
+		&:focus-visible {
+			outline: none;
+			box-shadow: var(--ut-focus);
+		}
+
+		&:disabled {
+			opacity: 0.4;
+			cursor: default;
+		}
+
+		&--prev {
+			left: 0;
+
+			img {
+				transform: scaleX(-1);
+			}
+		}
+
+		&--next {
+			right: 0;
+		}
+	}
+
+	&__dots {
+		position: absolute;
+		bottom: var(--ut-space-lg);
+		left: 50%;
+		z-index: 2;
+		display: flex;
+		gap: 12px;
+		transform: translateX(-50%);
+	}
+
+	&__dot {
+		width: 30px;
+		height: 30px;
+		padding: 0;
+		background: transparent;
+		border: 3px solid var(--ut-color-mint-light);
+		border-radius: 50%;
+		cursor: pointer;
+		transition: background-color 0.2s ease, border-color 0.2s ease;
+
+		&:hover {
+			border-color: var(--ut-color-mint);
+		}
+
+		&[aria-current="true"] {
+			background: var(--ut-color-mint);
+			border-color: var(--ut-color-mint);
+		}
+
+		&:focus-visible {
+			outline: none;
+			box-shadow: var(--ut-focus);
+		}
+	}
+}
+
+.hero-slide {
+	position: relative;
+	display: flex;
+	flex: 0 0 100%;
+	flex-direction: column;
+	justify-content: flex-end;
+	min-height: min(791px, 46vw);
+	scroll-snap-align: start;
+
+	&__media {
+		position: absolute;
+		inset: 0;
+		background: var(--ut-color-daybreak);
+	}
+
+	// Fill the box at any size: block (no baseline gap), cropped, centred.
+	&__image {
+		display: block;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+	}
+
+	// Text panel fades from the photo into navy, as in Figma.
+	&__content {
+		position: relative;
+		padding: var(--ut-space-section) 0 96px;
+		color: var(--ut-color-white);
+		text-align: center;
+		background: linear-gradient(0deg, var(--ut-color-navy) 68%, rgb(0 55 78 / 0%) 100%);
+	}
+
+	&__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--ut-space-lg);
+	}
+
+	&__title {
+		margin: 0;
+		font-size: var(--ut-font-size-4xl);
+		font-weight: 700;
+		line-height: var(--ut-line-height-xl);
+		color: var(--ut-color-white);
+		text-shadow: 0 1px 3px rgb(0 0 0 / 50%), 0 3px 8px rgb(0 0 0 / 35%);
+	}
+
+	&__text {
+		margin: 0;
+		font-size: var(--ut-font-size-md);
+		line-height: 30px;
+	}
+
+	&__link {
+		display: inline-flex;
+		margin-left: var(--ut-space-md);
+		vertical-align: middle;
+		border-radius: 4px;
+		transition: transform 0.2s ease;
+
+		&:hover {
+			transform: translateX(4px);
+		}
+	}
+}
+
+// Single slide: no controls, so no space reserved for the dots.
+.hero-slider--single .hero-slide__content {
+	padding-bottom: var(--ut-space-2xl);
+}
+
+// Our Programmes (2001:550): one card per programme type.
+.home-programmes {
+	padding-block: var(--ut-space-section);
+	background: var(--ut-color-navy);
+
+	&__title {
+		margin: 0 0 40px;
+		font-size: var(--ut-font-size-3xl);
+		line-height: var(--ut-line-height-2xl);
+		color: var(--ut-color-accent);
+		text-align: center;
+
+		&::after {
+			@include ut-motif(center);
+		}
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--ut-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+}
+
+.type-card {
+	display: flex;
+	flex-direction: column;
+	border-radius: var(--ut-radius-lg);
+
+	&__media {
+		position: relative;
+		z-index: 1;
+		aspect-ratio: 680 / 362;
+		overflow: hidden;
+		background: var(--ut-color-daybreak);
+		border-radius: var(--ut-radius) var(--ut-radius) 0 0;
+		box-shadow: var(--ut-shadow);
+	}
+
+	// Fill the box at any size: block (no baseline gap), cropped, centred.
+	&__image {
+		display: block;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+	}
+
+	&__body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		padding: var(--ut-space-20) var(--ut-space-20) 10px;
+		color: var(--ut-color-cream);
+		background: var(--ut-color-navy-mid);
+		border-radius: 0 0 var(--ut-radius) var(--ut-radius);
+	}
+
+	&__title {
+		margin: 0;
+		font-size: var(--ut-font-size-3xl);
+		line-height: var(--ut-line-height-2xl);
+		color: var(--ut-color-accent);
+
+		&::after {
+			@include ut-motif;
+		}
+	}
+
+	&__text {
+		flex: 1;
+		margin: 0;
+		padding-block: 36px;
+		color: var(--ut-color-cream);
+	}
+
+	&__link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin: auto 0 var(--ut-space-md);
+		padding-block: 12px;
+		font-size: var(--ut-font-size-sm);
+		font-weight: 700;
+		color: var(--ut-color-accent);
+		text-decoration: none;
+		border-block: 1px solid rgb(251 203 59 / 25%);
+
+		img {
+			transition: transform 0.2s ease;
+		}
+
+		&:hover {
+			color: var(--ut-color-accent);
+
+			img {
+				transform: translateX(4px);
+			}
+		}
+	}
+}
+
+// Careers and Employability (2001:535): content from the Customizer.
+.home-careers {
+	padding-block: var(--ut-space-section);
+	color: var(--ut-color-charcoal);
+	background: var(--ut-color-light);
+
+	&__title {
+		margin: 0 0 40px;
+		font-size: var(--ut-font-size-3xl);
+		line-height: var(--ut-line-height-2xl);
+		color: var(--ut-color-charcoal);
+
+		&::after {
+			@include ut-motif;
+		}
+	}
+
+	&__layout {
+		display: grid;
+		grid-template-columns: minmax(0, 687fr) minmax(0, 483fr);
+		gap: var(--ut-gap);
+		align-items: start;
+
+		&--text-only {
+			grid-template-columns: minmax(0, var(--ut-content-width));
+		}
+	}
+
+	&__media {
+		overflow: hidden;
+		border-radius: var(--ut-radius);
+	}
+
+	&__image {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 687 / 385;
+		object-fit: cover;
+	}
+
+	&__body p {
+		margin: 0 0 var(--ut-line-height-sm);
+	}
+
+	&__actions {
+		padding-inline: var(--ut-space-md);
+	}
+}
+
+@media (max-width: 1023px) {
+
+	.hero-slide__title {
+		font-size: var(--ut-font-size-3xl);
+		line-height: var(--ut-line-height-2xl);
+	}
+
+	.home-careers__layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 767px) {
+
+	// Phone: photo on top, text on navy below, smaller arrows on the photo.
+	.hero-slide {
+		min-height: 0;
+
+		&__media {
+			position: relative;
+			aspect-ratio: 4 / 3;
+		}
+
+		&__content {
+			padding: var(--ut-space-lg) 0 80px;
+			background: var(--ut-color-navy);
+		}
+
+		&__title {
+			font-size: var(--ut-font-size-xl);
+			line-height: 1.3;
+		}
+
+		&__text {
+			font-size: var(--ut-font-size-sm);
+			line-height: 1.6;
+		}
+	}
+
+	.hero-slider__arrow {
+		padding: var(--ut-space-md) var(--ut-space-20);
+		transform: none;
+		top: calc((100vw * 0.75) / 2 - 32px);
+	}
+
+	.home-programmes__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.home-programmes,
+	.home-careers {
+		padding-block: var(--ut-space-2xl);
+	}
+
+	.type-card__title,
+	.home-programmes__title,
+	.home-careers__title {
+		font-size: var(--ut-font-size-xl);
+		line-height: 1.4;
+	}
 }

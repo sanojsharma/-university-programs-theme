@@ -18,7 +18,7 @@ const MESSAGES = {
 	last_name: 'Please enter your last name (letters only).',
 	country: 'Please choose your country.',
 	city: 'Please choose your city.',
-	phone: 'Please enter a valid Indian mobile number, e.g. +91 98765 43210.',
+	phone: 'Please enter a valid 10-digit Indian mobile number, e.g. 98765 43210.',
 	email: 'Please enter a valid email address, e.g. name@example.com.',
 };
 
