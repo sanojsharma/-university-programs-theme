@@ -1,0 +1,21 @@
+{
+  "name": "university-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Custom classic WordPress theme for the University website and Programs module.",
+  "author": "Sanoj Sharma",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "wp-scripts build --experimental-modules",
+    "start": "wp-scripts start --experimental-modules",
+    "lint:js": "wp-scripts lint-js src",
+    "lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+    "format": "wp-scripts format src"
+  },
+  "dependencies": {
+    "@wordpress/interactivity": "^8.3.0"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^37.3.0"
+  }
+}
