@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Logs (tracking logs are shared separately, never committed)
+*.log
+logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Environment
+.env
+.env.*
+
+# Note: build/ IS committed on purpose (see README).
+build/**/*.map
