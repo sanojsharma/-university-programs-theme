@@ -20,8 +20,27 @@ function university_theme_lead_form_customizer( $wp_customize ) {
 	$wp_customize->add_section(
 		'university_theme_lead_form',
 		array(
-			'title'    => __( 'Lead form', 'university-theme' ),
+			'title'    => __( 'Apply Now & lead form', 'university-theme' ),
 			'priority' => 160,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'university_theme_show_apply_button',
+		array(
+			'type'              => 'theme_mod',
+			'default'           => true,
+			'sanitize_callback' => 'university_theme_sanitize_checkbox',
+		)
+	);
+
+	$wp_customize->add_control(
+		'university_theme_show_apply_button',
+		array(
+			'label'       => __( 'Show the "Apply Now" button in the header', 'university-theme' ),
+			'description' => __( 'Programme pages keep their own "Enquire now" button.', 'university-theme' ),
+			'section'     => 'university_theme_lead_form',
+			'type'        => 'checkbox',
 		)
 	);
 

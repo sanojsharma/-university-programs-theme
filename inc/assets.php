@@ -29,11 +29,12 @@ function university_theme_get_asset( $entry ) {
 /**
  * Register a compiled classic script, plus its stylesheet when one exists.
  *
- * @param string $handle Script and style handle.
- * @param string $entry  Entry name relative to build/.
+ * @param string   $handle     Script and style handle.
+ * @param string   $entry      Entry name relative to build/.
+ * @param string[] $style_deps Optional stylesheet handles to load before this one.
  * @return bool True when registered, false when the build is missing.
  */
-function university_theme_register_build_script( $handle, $entry ) {
+function university_theme_register_build_script( $handle, $entry, $style_deps = array() ) {
 	$asset = university_theme_get_asset( $entry );
 
 	if ( null === $asset ) {
@@ -55,7 +56,7 @@ function university_theme_register_build_script( $handle, $entry ) {
 		wp_register_style(
 			$handle,
 			get_template_directory_uri() . '/build/' . $style,
-			array(),
+			$style_deps,
 			$asset['version']
 		);
 		wp_style_add_data( $handle, 'rtl', 'replace' );
@@ -68,7 +69,8 @@ function university_theme_register_build_script( $handle, $entry ) {
  * Enqueue the compiled frontend script and styles.
  */
 function university_theme_enqueue_frontend_assets() {
-	if ( university_theme_register_build_script( 'university-theme-frontend', 'frontend/index' ) ) {
+	// Load after Underscores' style.css so the Figma base styles win.
+	if ( university_theme_register_build_script( 'university-theme-frontend', 'frontend/index', array( 'university-theme-style' ) ) ) {
 		wp_enqueue_script( 'university-theme-frontend' );
 		wp_enqueue_style( 'university-theme-frontend' );
 	}

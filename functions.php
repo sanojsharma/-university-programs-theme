@@ -46,10 +46,13 @@ function university_theme_setup() {
 		*/
 	add_theme_support( 'post-thumbnails' );
 
-	// This theme uses wp_nav_menu() in one location.
+	// Header and footer menu locations (Figma header + footer).
 	register_nav_menus(
 		array(
-			'menu-1' => esc_html__( 'Primary', 'university-theme' ),
+			'menu-1'       => esc_html__( 'Primary', 'university-theme' ),
+			'menu-utility' => esc_html__( 'Header utility', 'university-theme' ),
+			'menu-footer'  => esc_html__( 'Footer', 'university-theme' ),
+			'menu-legal'   => esc_html__( 'Footer legal', 'university-theme' ),
 		)
 	);
 
@@ -138,7 +141,8 @@ add_action( 'widgets_init', 'university_theme_widgets_init' );
  * Enqueue scripts and styles.
  */
 function university_theme_scripts() {
-	wp_enqueue_style( 'university-theme-style', get_stylesheet_uri(), array(), _S_VERSION );
+	// Version by file time so browsers pick up edits to style.css (like the build/ files).
+	wp_enqueue_style( 'university-theme-style', get_stylesheet_uri(), array(), (string) filemtime( get_stylesheet_directory() . '/style.css' ) );
 	wp_style_add_data( 'university-theme-style', 'rtl', 'replace' );
 
 	wp_enqueue_script( 'university-theme-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true );
@@ -187,11 +191,15 @@ $university_theme_includes = array(
 	'inc/meta.php',
 	'inc/seeder.php',
 	'inc/admin/metabox.php',
+	'inc/admin/term-image.php',
 	'inc/rewrites.php',
 	'inc/template-helpers.php',
 	'inc/tracking.php',
 	'inc/rest-programs.php',
 	'inc/lead-form.php',
+	'inc/site-footer.php',
+	'inc/home-slider.php',
+	'inc/home-sections.php',
 );
 
 foreach ( $university_theme_includes as $university_theme_file ) {

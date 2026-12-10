@@ -1,6 +1,6 @@
 <?php
 /**
- * Reusable program card: image, title, academic year, duration.
+ * Reusable program card: image, title, short description, academic year, duration.
  *
  * Load it with program_card( $post_id, $args ) or
  * get_template_part( 'template-parts/program-card', null, $args ).
@@ -27,6 +27,7 @@ $university_theme_year     = get_post_meta( $university_theme_id, 'academic_year
 $university_theme_duration = get_post_meta( $university_theme_id, 'duration', true );
 $university_theme_image_id = get_post_thumbnail_id( $university_theme_id );
 $university_theme_alt      = $university_theme_image_id ? get_post_meta( $university_theme_image_id, '_wp_attachment_image_alt', true ) : '';
+$university_theme_excerpt  = wp_trim_words( get_the_excerpt( $university_theme_id ), 24 );
 ?>
 <article class="program-card">
 	<div class="program-card__media">
@@ -54,6 +55,10 @@ $university_theme_alt      = $university_theme_image_id ? get_post_meta( $univer
 				data-track="<?php echo program_track_attr( 'link', get_post_field( 'post_name', $university_theme_id ), $university_theme_section, 'componentCard' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in program_track_attr(). ?>"
 			><?php echo esc_html( $university_theme_title ); ?></a>
 		</<?php echo esc_html( $university_theme_heading ); ?>>
+
+		<?php if ( $university_theme_excerpt ) : ?>
+			<p class="program-card__excerpt"><?php echo esc_html( $university_theme_excerpt ); ?></p>
+		<?php endif; ?>
 
 		<dl class="program-card__meta">
 			<?php if ( $university_theme_year ) : ?>

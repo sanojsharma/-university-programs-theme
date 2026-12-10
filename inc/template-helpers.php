@@ -288,3 +288,20 @@ function university_theme_render_programmes($type = 'all')
 
     return count($programs);
 }
+
+/**
+ * Print the site logo: Customizer logo if set, theme logo otherwise.
+ */
+function university_theme_logo() {
+	if ( has_custom_logo() ) {
+		the_custom_logo();
+		return;
+	}
+
+	printf(
+		'<a class="site-logo" href="%1$s" rel="home"><img src="%2$s" width="781" height="321" alt="%3$s"></a>',
+		esc_url( home_url( '/' ) ),
+		esc_url( get_template_directory_uri() . '/assets/images/logo-reverse.png' ),
+		esc_attr( get_bloginfo( 'name' ) )
+	);
+}
